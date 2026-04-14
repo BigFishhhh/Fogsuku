@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0a0a1a;
+  --color-bg-secondary: #1a1a2e;
+  --color-bg-board: #1e1e3a;
+  --color-grid-line: #2a2a4a;
+  --color-grid-box: #3a3a5a;
+  --color-text-given: #4fc3f7;
+  --color-text-player: #e0e0e0;
+  --color-text-note: #8888aa;
+  --color-accent-blue: #4fc3f7;
+  --color-accent-green: #66bb6a;
+  --color-accent-red: #ef5350;
+  --color-accent-purple: #ab47bc;
+  --color-fog: #0d0d2b;
+  --color-glow: #4fc3f780;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+  background-attachment: fixed;
+  color: var(--color-text-player);
+  font-family: var(--font-mono);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Slide up animation for modals */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* Pulse glow for selected elements */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(79, 195, 247, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(79, 195, 247, 0.6); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
