@@ -50,7 +50,7 @@ export default function App() {
       <GameMenu />
 
       {(status === 'playing' || status === 'paused') && (
-        <div className="flex flex-col items-center gap-3 py-4 px-4 w-full max-w-[600px]">
+        <div className="flex flex-col items-center gap-3 py-4 px-4 w-full max-w-[800px]">
           {/* Header */}
           <div className="flex items-center justify-between w-full max-w-[560px] px-1">
             <button

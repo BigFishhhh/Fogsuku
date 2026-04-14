@@ -16,8 +16,12 @@ export function GameBoard() {
     if (!canvasRef.current) return;
     rendererRef.current = new GameRenderer(canvasRef.current);
     const resize = () => {
-      const container = canvasRef.current!.parentElement!;
-      const size = Math.min(container.clientWidth, container.clientHeight, 560);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      // On mobile: use full width minus padding
+      // On desktop: use a comfortable size based on viewport
+      const maxSize = Math.min(vw - 32, vh * 0.55, 520);
+      const size = Math.max(280, maxSize);
       rendererRef.current!.resize(size);
     };
     resize();
@@ -42,7 +46,7 @@ export function GameBoard() {
   }, [status, selectCell]);
 
   return (
-    <div className="flex justify-center items-center w-full" style={{ maxWidth: 560 }}>
+    <div className="flex justify-center items-center w-full">
       <canvas
         ref={canvasRef}
         onPointerDown={handlePointerDown}
